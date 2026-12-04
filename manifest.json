@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "rejman.xmas-lights",
+  "name": "Christmas Lights",
+  "version": "1.0.0",
+  "author": "rejman",
+  "license": "MIT",
+  "description": "A string of steadily glowing Christmas lights that hangs in the empty stretches of the bar, toggled from a little tree icon.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "XmasLights.qml"
+  },
+  "barWidget": {
+    "displayName": "Christmas Lights",
+    "description": "Click the tree to switch the bar's Christmas lights on or off.",
+    "category": "Fun",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "palette": "classic",
+      "spacing": 26
+    },
+    "schema": [
+      {
+        "key": "palette",
+        "type": "string",
+        "label": "Bulb colours: classic or warm",
+        "defaultValue": "classic"
+      },
+      {
+        "key": "spacing",
+        "type": "integer",
+        "label": "Distance between bulbs (pixels)",
+        "min": 14,
+        "max": 80,
+        "step": 2,
+        "defaultValue": 26
+      }
+    ]
+  }
+}
