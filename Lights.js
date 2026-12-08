@@ -81,3 +81,18 @@ function signature(strandList, width, height) {
   }
   return parts.join("|")
 }
+
+// How many Advent candles burn on `date`: one more each Advent Sunday, all
+// four from the fourth Sunday (the last one on or before 24 December) until
+// Epiphany, none outside that season.
+function candlesLit(date) {
+  var d = new Date(date.getFullYear(), date.getMonth(), date.getDate())
+  if (d.getMonth() === 0) return d.getDate() <= 6 ? 4 : 0
+  var y = d.getFullYear()
+  var eve = new Date(y, 11, 24)
+  var fourth = 24 - eve.getDay()
+  var lit = 0
+  for (var n = 1; n <= 4; n++)
+    if (new Date(y, 11, fourth - (4 - n) * 7) <= d) lit = n
+  return lit
+}

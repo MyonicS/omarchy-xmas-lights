@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "rejman.xmas-lights",
   "name": "Christmas Lights",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "rejman",
   "license": "MIT",
-  "description": "A string of steadily glowing Christmas lights that hangs in the empty stretches of the bar, toggled from a little tree icon.",
+  "description": "A string of steadily glowing Christmas lights that hangs in the empty stretches of the bar, with optional Advent candles, toggled from a little tree icon.",
   "kinds": [
     "bar-widget"
   ],
@@ -20,7 +20,8 @@
     "defaultSection": "right",
     "defaults": {
       "palette": "classic",
-      "spacing": 26
+      "spacing": 26,
+      "advent": false
     },
     "schema": [
       {
@@ -37,6 +38,13 @@
         "max": 80,
         "step": 2,
         "defaultValue": 26
+      },
+      {
+        "key": "advent",
+        "type": "boolean",
+        "label": "Advent candles",
+        "description": "Four Advent candles at the right end of the lights; one more burns each Advent Sunday.",
+        "defaultValue": false
       }
     ]
   }

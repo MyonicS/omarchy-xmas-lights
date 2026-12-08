@@ -15,6 +15,9 @@ PanelWindow {
   property string paletteName: "classic"
   property int spacing: 26
   property color wireColor: "#66756a"
+  property real candlesX: -1
+  property real candlesUnit: 1
+  property int candlesLit: 0
 
   color: "transparent"
   surfaceFormat.opaque: false
@@ -101,5 +104,14 @@ PanelWindow {
         }
       }
     }
+  }
+
+  AdventCandles {
+    visible: win.candlesX >= 0
+    unit: win.candlesUnit
+    lit: win.candlesLit
+    height: parent.height
+    x: win.candlesX - width / 2
+    width: implicitWidth
   }
 }

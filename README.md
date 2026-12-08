@@ -26,6 +26,12 @@ Settings (in this widget's `shell.json` entry):
 |-----------|-----------|----------------------------------|
 | `palette` | `classic` | `classic` multicolour or `warm` white |
 | `spacing` | `26`      | pixels between bulbs (14–80)     |
+| `advent`  | `false`   | four Advent candles at the end of the lights |
+
+With `advent` on, four small candles stand at the right end of the rightmost
+run of lights. One more burns each Advent Sunday (all four from the fourth
+Sunday until Epiphany, none outside Advent), and they switch on and off with
+the lights.
 
 Horizontal bars only (top or bottom).
 

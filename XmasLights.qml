@@ -24,6 +24,10 @@ BarWidget {
     var value = Number(setting("spacing", 26))
     return isFinite(value) ? Math.max(14, Math.min(80, Math.round(value))) : 26
   }
+  readonly property bool adventOn: setting("advent", false) === true
+  // Re-read the date now and then, so a new Advent Sunday lights a candle.
+  property date today: new Date()
+  readonly property int candlesLit: Lights.candlesLit(today)
   readonly property string barPosition: bar && bar.position ? String(bar.position) : "top"
 
   // The screen this bar instance sits on, learned from its own window.
@@ -35,6 +39,9 @@ BarWidget {
   }
 
   property var strandList: []
+  // Centre of the Advent candles along the strip, or -1 when there are none.
+  property real candlesX: -1
+  readonly property real candlesUnit: barSize / 26
   property string layoutKey: ""
 
   implicitWidth: button.implicitWidth
@@ -73,7 +80,7 @@ BarWidget {
     if (!win || !content) return
     if (win.screen !== hostScreen) hostScreen = win.screen
     if (!lightsOn || vertical) {
-      if (layoutKey !== "") { layoutKey = ""; strandList = [] }
+      if (layoutKey !== "") { layoutKey = ""; strandList = []; candlesX = -1 }
       return
     }
 
@@ -83,16 +90,31 @@ BarWidget {
     collect(content, content, offsetY, strip, rects, 0)
 
     var gapList = Lights.gaps(rects, content.width, Style.spaceReal(10), spacing * 0.9)
+    // The Advent candles stand at the right end of the rightmost run of
+    // lights, and the bulbs stop a little short of them.
+    var candlesAt = -1
+    if (adventOn && gapList.length) {
+      var last = gapList[gapList.length - 1]
+      var candlesWidth = 28 * candlesUnit
+      if (last.end - last.start >= candlesWidth) {
+        candlesAt = Math.round(last.end - candlesWidth / 2)
+        last.end -= candlesWidth + spacing * 0.4
+        if (last.end - last.start < spacing * 0.9) gapList.pop()
+      }
+    }
+
     var strands = Lights.strands(gapList, spacing)
-    var key = Lights.signature(strands, content.width, strip) + "|" + spacing
+    var key = Lights.signature(strands, content.width, strip) + "|" + spacing + "|" + candlesAt
     if (key !== layoutKey) {
       layoutKey = key
       strandList = strands
+      candlesX = candlesAt
     }
   }
 
   onLightsOnChanged: scan()
   onSpacingChanged: scan()
+  onAdventOnChanged: scan()
   Component.onCompleted: Qt.callLater(scan)
 
   FileView {
@@ -119,13 +141,23 @@ BarWidget {
 
     LightsWindow {
       screen: root.hostScreen
-      visible: !root.underFullscreen && root.strandList.length > 0
+      visible: !root.underFullscreen && (root.strandList.length > 0 || root.candlesX >= 0)
       strands: root.strandList
       stripHeight: root.barSize
       barPosition: root.barPosition
       paletteName: root.paletteName
       spacing: root.spacing
+      candlesX: root.candlesX
+      candlesUnit: root.candlesUnit
+      candlesLit: root.candlesLit
     }
+  }
+
+  Timer {
+    interval: 10 * 60 * 1000
+    repeat: true
+    running: root.adventOn
+    onTriggered: root.today = new Date()
   }
 
   BarIconButton {
